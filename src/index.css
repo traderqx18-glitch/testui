@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Syne", sans-serif;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(0,192,118,0.15); }
+  50% { box-shadow: 0 0 20px 6px rgba(0,192,118,0.35); }
+}
+
+/* ===== ANIMATION CLASSES ===== */
+.animate-fadeInUp { animation: fadeInUp 0.55s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+.animate-slideInLeft { animation: slideInLeft 0.3s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-float { animation: float 3.5s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 10s linear infinite; }
+.animate-glow-pulse { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ===== TICKER TAPE ===== */
+.ticker-tape {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-scroll 30s linear infinite;
+}
+.ticker-tape:hover { animation-play-state: paused; }
+
+/* ===== CANVAS CHART SHARP RENDERING ===== */
+canvas {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+.chart-canvas-wrapper canvas {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== SCROLLBARS ===== */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(34,48,74,0.8); border-radius: 4px; }
+
+/* ===== GLASS ===== */
+.glass {
+  background: rgba(11,19,41,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(34,48,74,0.6);
+}
+
+/* ===== LOGO GLOW ===== */
+.logo-glow {
+  filter: drop-shadow(0 0 8px rgba(0,192,118,0.4));
+}
+
+/* ===== CARD HOVER ===== */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,192,118,0.08);
+}
+
+/* ===== BUTTONS ===== */
+.btn-press:active { transform: scale(0.97); }
+
+/* ===== MOBILE TOUCH OPTIMIZATION ===== */
+@media (max-width: 768px) {
+  button, a { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  .chart-canvas-wrapper {
+    transform: translate3d(0,0,0);
+    will-change: transform;
+  }
+}
+
+/* ===== FAQ DETAILS ANIMATION ===== */
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { color: #00C076; }
